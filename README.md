@@ -2,249 +2,67 @@
 
 A responsive and interactive **Library Management System** built using **HTML5, CSS3, Vanilla JavaScript, and Vite**.
 
-## 📌 Day 6 - Task 2
+The project was developed as part of multiple web development tasks covering asynchronous JavaScript, interactive UI, responsive design, environment configuration, browser storage, and web accessibility.
 
-This project extends the Library Management System with **interactive UI features, dynamic filtering, book details, modal interactions, accessibility improvements, responsive design, and asynchronous API operations**.
+---
 
-The project also includes the **Day 6 Task 1 asynchronous Fetch API implementation** using the Rick and Morty API.
+## 📌 Project Tasks
 
-## 📌 Day 7 - Task 1
+### Day 6 – Task 1: Asynchronous Fetch Operations
 
-The project was configured with **Vite** to provide a modern development and build environment.
+Implemented asynchronous API operations using JavaScript.
 
-### ⚡ Vite Features Implemented
+### Features
 
-- Vite development server
-- Vite configuration using `vite.config.js`
-- Custom development server port
-- Automatic browser opening
-- Production build configuration
-- Source map generation
-- Environment variables using `.env`
-- Vite environment variable access using `import.meta.env`
-- API URL configured through environment variables
-- Application name and version configured through environment variables
-
-## 📌 Day 7 - Task 2
-
-The project was enhanced with **Mobile Breakpoint Layouts** using a mobile-first responsive design approach.
-
-### 📱 Responsive Features Implemented
-
-- Mobile-first CSS layout
-- Responsive design for mobile, tablet, and desktop screens
-- Breakpoints for different screen sizes
-- Responsive navigation
-- Responsive hero section
-- Responsive search and filter controls
-- Responsive book card grid
-- Responsive category card grid
-- Responsive character card grid
-- Responsive API section
-- Responsive modal layout
-- Responsive About section
-- Responsive buttons and form controls
-- Prevents horizontal scrolling on small screens
-
-### 📐 Breakpoints Used
-
-- **Mobile:** Default mobile-first layout
-- **Tablet:** `min-width: 550px`
-- **Large Tablet / Small Desktop:** `min-width: 800px`
-- **Desktop:** `min-width: 1000px`
-
-### 👆 Touch and Hover Adaptation
-
-The project also uses CSS media queries to provide different interaction behavior for touch and mouse devices.
-
-Desktop hover effects are applied mainly when a device supports:
-
-```css
-@media (hover: hover) and (pointer: fine)
-```
-
-This prevents unnecessary hover effects on touch devices and provides a better mobile user experience.
-
-### 📱 Mobile Testing
-
-The responsive layout was tested using a **375 × 642** mobile viewport.
-
-The following were verified:
-
-- No horizontal scrolling
-- Books displayed correctly in a single-column layout
-- Search and filter controls fit the screen
-- Category cards fit correctly
-- Character cards fit correctly
-- Buttons are touch-friendly
-- Book modal works correctly
-- Category navigation works correctly
-- API character loading works correctly
-- Touch interactions work without unwanted layout jumps
-
-## 📌 Day 8 - Task 1
-
-### 💾 State Persistence using Local Storage
-
-The Library Management System was enhanced with **state persistence** using browser storage APIs.
-
-### 💾 State Persistence Features
-
-- Search input is persisted using `localStorage`
-- Category filter selection is persisted using `localStorage`
-- Bookmarks are persisted using `localStorage`
-- Character limit input is persisted using `sessionStorage`
-- Saved state is restored automatically when the application loads
-- Bookmark state remains available after page refresh
-- Filter selections remain available after page refresh
-- Character input is restored during the browser session
-- Invalid or corrupted stored data is handled safely
-- Storage operations include error handling
-
-### 🔖 Bookmark Feature
-
-Users can save books using the **Save** button.
-
-Bookmarked book IDs are stored using:
-
-```javascript
-localStorage
-```
-
-The bookmark state is restored when the application starts.
-
-### 🔍 Search and Filter Persistence
-
-The selected search text and category filter are stored in `localStorage`.
-
-When the application is refreshed, the previous filter state is restored automatically.
-
-### 🌐 Session Storage
-
-The character limit input used by the API section is stored using:
-
-```javascript
-sessionStorage
-```
-
-This allows the value to remain available during the current browser session.
-
-### 🛡️ Storage Error Handling
-
-Storage operations are wrapped with error handling to prevent application failure if browser storage is unavailable or contains invalid data.
-
-### 🎯 Day 8 Task 1 Learning Outcomes
-
-Through this task, the following concepts were implemented:
-
-- `localStorage`
-- `sessionStorage`
-- JSON serialization
-- JSON parsing
-- State persistence
-- Bookmark persistence
-- Form/input persistence
-- Search state persistence
-- Filter state persistence
-- Storage error handling
-- Restoring application state
-- Browser storage APIs
-
-## ✨ Features
-
-### 📖 Library Features
-
-- Dynamic book display using JavaScript
-- Real-time book search
-- Filter books by category
-- Interactive category cards
-- Dynamic book count
-- Save and restore bookmarked books
-- View book details using a popup modal
-- Close popup using the close button
-- Close popup using the `Escape` key
-- Close popup by clicking outside the modal
-- Dynamic status messages
-- Responsive layout for desktop, tablet, and mobile devices
-
-### ♿ Accessibility Features
-
-- Semantic HTML elements
-- Accessible buttons and controls
-- Keyboard-friendly interactions
-- Escape key support for closing the modal
-- Descriptive text for book and character images
-- Responsive and readable interface
-- Visible keyboard focus states
-
-### 🌐 Asynchronous Fetch Operations
-
-- Fetch character data from an external REST API
-- Uses the Rick and Morty API
-- Uses JavaScript `async/await`
-- Uses the Fetch API
-- Converts API response into JSON
-- Displays the requested number of characters
-- Validates user input
-- Accepts character limits from **1 to 20**
-- Displays loading status
-- Displays API success status
-- Handles API errors
-- Displays character image, name, species, status, and gender
-
-### ⚙️ Vite Configuration
-
-- Vite development server
-- Custom port `5173`
-- Automatic browser opening
-- Production output directory
-- Source maps enabled
-- Environment-based configuration
-- API URL managed through `.env`
-
-### 📱 Responsive Design
-
-- Mobile-first approach
-- CSS Grid for responsive card layouts
-- Flexible form controls
-- Responsive buttons
-- Responsive modal
-- Mobile, tablet, and desktop breakpoints
-- Touch-friendly interactions
-- Mouse hover adaptation
-- No horizontal overflow on mobile screens
-
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- Vanilla JavaScript DOM Manipulation
-- Vite
+- `async/await`
 - Fetch API
-- Async/Await
-- REST API
-- JSON
-- Local Storage
-- Session Storage
-- Flexbox
-- CSS Grid
-- Responsive Web Design
-- CSS Media Queries
+- API response handling
+- Loading state
+- Error handling
+- Dynamic character rendering
+- User-controlled character limit
 
-## 🔗 API Used
+### API Used
 
 **Rick and Morty API**
 
-`https://rickandmortyapi.com/api/character`
+The application fetches character data dynamically from the API and displays it on the page.
 
-The application fetches character information from the API and dynamically displays it on the webpage.
+---
 
-## 🔐 Environment Variables
+## 📌 Day 6 – Task 2: Interactive Library Management System
 
-The project uses Vite environment variables for configuration.
+Implemented an interactive library interface with dynamic book management features.
 
-Example:
+### Features
+
+- Book cards
+- Book categories
+- Search functionality
+- Category filtering
+- Book details modal
+- View Book functionality
+- Dynamic UI updates
+- Interactive buttons
+- API integration
+
+---
+
+## 📌 Day 7 – Task 1: Vite Configuration Environments
+
+Configured the project using **Vite**.
+
+### Features
+
+- Vite development server
+- Environment variables
+- `.env` configuration
+- Custom development port
+- Build configuration
+- Source map generation
+- Production build support
+
+### Environment Variables
 
 ```env
 VITE_APP_NAME=Library Management System
@@ -252,17 +70,209 @@ VITE_API_URL=https://rickandmortyapi.com/api
 VITE_APP_VERSION=1.0.0
 ```
 
-These variables are accessed in JavaScript using:
+Environment variables are accessed using:
 
 ```javascript
-import.meta.env.VITE_APP_NAME
-import.meta.env.VITE_API_URL
-import.meta.env.VITE_APP_VERSION
+import.meta.env
 ```
 
-The `.env` file is excluded from Git using `.gitignore`.
+---
 
-## 📂 Project Structure
+## 📌 Day 7 – Task 2: Mobile Breakpoint Layouts
+
+Implemented a responsive, mobile-first layout.
+
+### Responsive Features
+
+- Mobile navigation
+- Responsive hero section
+- Responsive book cards
+- Responsive category cards
+- Responsive API section
+- Responsive buttons
+- Responsive modal
+- Responsive search and filter controls
+- Touch-friendly interactions
+- Mobile-friendly spacing
+- No horizontal scrolling
+
+### Mobile Testing
+
+The application was tested at:
+
+**375 × 642 px**
+
+The layout was verified for:
+
+- Proper alignment
+- One-column book layout
+- Touch interaction
+- Category navigation
+- Modal functionality
+- API loading
+- No horizontal scrolling
+
+Hover effects were also adapted for mouse-based devices using CSS media queries.
+
+---
+
+## 📌 Day 8 – Task 1: State Persistence Using Browser Storage
+
+Implemented browser storage to preserve application state.
+
+### Local Storage
+
+The following data is stored using `localStorage`:
+
+- Search text
+- Selected category
+- Bookmarks
+
+### Session Storage
+
+The character limit is stored using `sessionStorage`.
+
+### Features
+
+- State restoration after page refresh
+- Bookmark persistence
+- Search persistence
+- Category filter persistence
+- Character limit persistence
+- JSON serialization
+- JSON parsing
+- Storage error handling
+
+The application automatically restores the saved state when the page is loaded again.
+
+---
+
+## 📌 Day 8 – Task 2: Web Accessibility Audit
+
+Improved the application according to web accessibility best practices.
+
+### Accessibility Features
+
+- Semantic HTML5 elements
+- Proper heading structure
+- Accessible navigation
+- Skip to main content link
+- Keyboard accessibility
+- Visible focus indicators
+- Proper form labels
+- Accessible buttons
+- Descriptive ARIA labels where required
+- ARIA live regions
+- Accessible modal dialog
+- Modal title and description
+- Decorative icons marked appropriately
+- Alternative text support
+- Accessible status messages
+- Responsive design
+- Reduced motion support
+- Improved color contrast
+
+### Lighthouse Accessibility
+
+The application was tested using **Google Chrome Lighthouse**.
+
+**Accessibility Score: 100 / 100**
+
+The accessibility audit was completed successfully after fixing:
+
+- Insufficient color contrast
+- Unnecessary ARIA attributes
+
+---
+
+# ✨ Main Features
+
+- 📚 Library Management Interface
+- 🔍 Book Search
+- 🗂️ Category Filtering
+- 📖 Book Details Modal
+- 🔖 Bookmark Books
+- 💾 Persistent Application State
+- 🌐 API Integration
+- ⚡ Asynchronous Fetch Operations
+- 📱 Responsive Mobile Layout
+- ♿ Web Accessibility
+- ⌨️ Keyboard Navigation
+- 🎨 Accessible Color Contrast
+- 🔔 Status and Notification Messages
+- ⚙️ Vite Configuration
+- 🌍 Environment Variables
+
+---
+
+# 🛠️ Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Vite
+- Fetch API
+- Local Storage
+- Session Storage
+- Rick and Morty API
+- Chrome Lighthouse
+- Git
+- GitHub
+
+---
+
+# 🌐 API Integration
+
+The project uses the **Rick and Morty API** to fetch character information.
+
+API endpoint:
+
+```text
+https://rickandmortyapi.com/api/character
+```
+
+The application uses asynchronous JavaScript to:
+
+1. Send an API request
+2. Receive the response
+3. Convert the response into JSON
+4. Display character information
+5. Handle loading states
+6. Handle errors
+
+---
+
+# ⚙️ Vite Configuration
+
+The project uses Vite as the development and build tool.
+
+### Development Server
+
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+The Vite development server runs on:
+
+```text
+http://localhost:5173
+```
+
+---
+
+# 📂 Project Structure
 
 ```text
 library-management-system/
@@ -270,142 +280,233 @@ library-management-system/
 ├── index.html
 ├── style.css
 ├── script.js
+├── README.md
 ├── package.json
-├── package-lock.json
 ├── vite.config.js
 ├── .gitignore
-└── README.md
+└── .env
 ```
 
-## ⚙️ How It Works
+---
 
-### Library Section
+# 🔄 How the Application Works
 
-1. Books are loaded dynamically using JavaScript.
-2. Users can search for books using the search box.
-3. Users can filter books by category.
-4. Category cards can also be used to filter books.
-5. Users can save books as bookmarks.
-6. Bookmark state is stored using `localStorage`.
-7. Clicking **View Book** opens a detailed book modal.
-8. The modal can be closed using the close button, `Escape` key, or outside click.
+### 1. Library Section
 
-### State Persistence
+The application displays available books using dynamic JavaScript rendering.
 
-1. Search text is saved to `localStorage`.
-2. Category selection is saved to `localStorage`.
-3. Bookmarked book IDs are saved to `localStorage`.
-4. Character limit is saved to `sessionStorage`.
-5. Saved values are restored when the application loads.
-6. Storage errors are handled safely.
+### 2. Search
 
-### API Section
+Users can search for books using the search input.
 
-1. Navigate to the **API** section.
-2. Enter the number of characters to load.
-3. Enter a value between **1 and 20**.
-4. Click the **Load Characters** button.
-5. JavaScript sends an asynchronous request to the Rick and Morty API.
-6. The API response is converted into JSON.
-7. Character information is displayed dynamically.
-8. If the request fails, an appropriate error message is displayed.
+### 3. Category Filter
 
-### Responsive Layout
+Users can filter books according to their category.
 
-1. The application follows a mobile-first design.
-2. The default CSS styles are optimized for small screens.
-3. Larger screen layouts are activated using CSS media queries.
-4. Book, category, and character grids automatically adjust their columns.
-5. Forms and buttons adapt to available screen width.
-6. Touch devices avoid unnecessary mouse hover behavior.
-7. The layout remains usable across mobile, tablet, and desktop screens.
+### 4. Book Details
 
-### Vite Environment
+Clicking **View Book** opens an accessible modal containing book information.
 
-1. Vite runs the project using the development server.
-2. The Vite configuration is stored in `vite.config.js`.
-3. Environment variables are stored in `.env`.
-4. Variables beginning with `VITE_` are available in client-side JavaScript.
-5. The API URL is loaded using `import.meta.env`.
-6. The same configuration can be used for development and production builds.
+### 5. Bookmarks
 
-## 📜 Available Commands
+Users can save books using the bookmark feature.
 
-Install dependencies:
+Saved bookmarks remain available after refreshing the page.
+
+### 6. API Section
+
+Users can enter a character limit and load characters from the Rick and Morty API.
+
+### 7. Persistent State
+
+Important user preferences are saved using browser storage.
+
+### 8. Accessibility
+
+The interface supports keyboard navigation, screen-reader-friendly structure, focus indicators, accessible forms, live status messages, and sufficient color contrast.
+
+---
+
+# ♿ Accessibility Testing
+
+The project was tested using Chrome Lighthouse.
+
+### Final Lighthouse Result
+
+```text
+Accessibility: 100 / 100
+```
+
+The project was checked for:
+
+- Color contrast
+- Accessible names
+- Form labels
+- ARIA usage
+- Keyboard navigation
+- Heading structure
+- Alternative text
+- Dialog accessibility
+- Focus visibility
+- Language declaration
+- Skip navigation
+
+---
+
+# 📱 Responsive Design
+
+The application follows a **mobile-first responsive design approach**.
+
+Supported layouts include:
+
+- 📱 Mobile
+- 📲 Tablet
+- 💻 Desktop
+
+CSS media queries are used to adapt the interface to different screen sizes.
+
+The mobile layout was specifically tested at:
+
+```text
+375 × 642 px
+```
+
+---
+
+# 💾 Browser Storage
+
+## Local Storage
+
+```javascript
+localStorage
+```
+
+Used for:
+
+- Search
+- Category
+- Bookmarks
+
+## Session Storage
+
+```javascript
+sessionStorage
+```
+
+Used for:
+
+- Character limit
+
+JSON methods are used for storing and retrieving bookmark data.
+
+```javascript
+JSON.stringify()
+JSON.parse()
+```
+
+---
+
+# 🎯 Learning Outcomes
+
+Through this project, the following concepts were practiced:
+
+- HTML semantic structure
+- CSS responsive design
+- JavaScript DOM manipulation
+- Event handling
+- Async/Await
+- Fetch API
+- API integration
+- Error handling
+- Local Storage
+- Session Storage
+- JSON parsing and serialization
+- Vite configuration
+- Environment variables
+- Responsive breakpoints
+- Mobile-first development
+- Accessibility
+- ARIA attributes
+- Keyboard navigation
+- Lighthouse auditing
+- Git and GitHub workflow
+
+---
+
+# 🚀 Running the Project
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/chappidimohan661-web/library-management-system.git
+```
+
+### Step 2: Open the project
+
+```bash
+cd library-management-system
+```
+
+### Step 3: Install dependencies
 
 ```bash
 npm install
 ```
 
-Start development server:
+### Step 4: Start the development server
 
 ```bash
 npm run dev
 ```
 
-Create production build:
+### Step 5: Open the application
 
-```bash
-npm run build
+Open the local Vite URL shown in the terminal.
+
+Usually:
+
+```text
+http://localhost:5173
 ```
 
-Preview production build:
+---
+
+# 📌 Git Commands Used
 
 ```bash
-npm run preview
+git status
+git add .
+git commit -m "Update library management system"
+git push origin main
 ```
 
-## 🎯 Learning Outcomes
+---
 
-Through this project, the following concepts were implemented:
+# 📊 Project Status
 
-- DOM manipulation
-- Event handling
-- Search and filtering
-- Modal interactions
-- Keyboard interactions
-- Accessibility
-- Responsive web design
-- Mobile-first design
-- CSS media queries
-- Responsive breakpoints
-- Touch and hover adaptation
-- CSS Grid
-- Flexbox
-- Asynchronous JavaScript
-- `async` and `await`
-- Fetch API
-- REST API integration
-- JSON data handling
-- Input validation
-- Error handling
-- Dynamic content rendering
-- Local Storage
-- Session Storage
-- State persistence
-- Bookmark persistence
-- Vite development environment
+| Task | Status |
+|---|---|
+| Day 6 Task 1 – Asynchronous Fetch Operations | ✅ Completed |
+| Day 6 Task 2 – Interactive Library Management System | ✅ Completed |
+| Day 7 Task 1 – Vite Configuration Environments | ✅ Completed |
+| Day 7 Task 2 – Mobile Breakpoint Layouts | ✅ Completed |
+| Day 8 Task 1 – State Persistence | ✅ Completed |
+| Day 8 Task 2 – Web Accessibility Audit | ✅ Completed |
+| Lighthouse Accessibility | **100 / 100** |
+
+---
+
+# 🎓 Final Project
+
+The **Library Management System** combines:
+
+- Interactive library functionality
+- Asynchronous API operations
+- Responsive layouts
 - Vite configuration
-- Environment variables
-- `import.meta.env`
-- Production build configuration
+- Browser storage
+- Accessibility improvements
+- Mobile support
+- Modern JavaScript practices
 
-## 🚀 Project Status
-
-**Completed**
-
-The Library Management System successfully combines interactive library features, accessibility improvements, asynchronous API operations, responsive mobile-first layouts, touch-friendly interactions, Vite-based development configuration, and browser state persistence.
-
-The project has been tested on a **375 × 642 mobile viewport** and verified for responsive layout, touch interaction, and state persistence.
-
-## 👨‍💻 Project
-
-**Library Management System**
-
-**Built as part of:**
-
-- **Day 6 Task 1 – Asynchronous Fetch Operations**
-- **Day 6 Task 2 – Interactive and Accessible Web Application**
-- **Day 7 Task 1 – Vite Configuration Environments**
-- **Day 7 Task 2 – Mobile Breakpoint Layouts**
-- **Day 8 Task 1 – State Persistence Local Storage**
+The project is designed to provide a **responsive, interactive, accessible, and user-friendly library management experience**.

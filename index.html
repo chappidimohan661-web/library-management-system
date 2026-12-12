@@ -7,7 +7,7 @@
 
     <meta
         name="description"
-        content="Interactive Library Management System with API and CSS micro-effects"
+        content="Accessible and responsive Library Management System with book search, filtering, bookmarks, and API integration"
     >
 
     <title>Library Management System</title>
@@ -17,6 +17,13 @@
 
 <body>
 
+    <!-- ==================== SKIP LINK ==================== -->
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
     <!-- ==================== HEADER ==================== -->
 
     <header class="site-header">
@@ -24,14 +31,19 @@
         <div class="container header-content">
 
             <div class="logo">
-                <h1>📚 My Library</h1>
+
+                <h1>
+                    📚 My Library
+                </h1>
 
                 <p class="logo-subtitle">
                     Library Management System
                 </p>
+
             </div>
 
-            <nav aria-label="Main Navigation">
+
+            <nav aria-label="Main navigation">
 
                 <a href="#home">Home</a>
 
@@ -50,11 +62,17 @@
     </header>
 
 
-    <main>
+    <!-- ==================== MAIN ==================== -->
+
+    <main id="main-content" tabindex="-1">
 
         <!-- ==================== HERO ==================== -->
 
-        <section id="home" class="hero">
+        <section
+            id="home"
+            class="hero"
+            aria-labelledby="hero-title"
+        >
 
             <div class="container hero-content">
 
@@ -64,7 +82,7 @@
                         Welcome to My Library
                     </span>
 
-                    <h2>
+                    <h2 id="hero-title">
                         Discover Your Next<br>
                         Great Read
                     </h2>
@@ -79,12 +97,17 @@
 
                 </div>
 
+
                 <div
                     class="hero-card micro-card"
-                    tabindex="0"
+                    role="region"
+                    aria-label="Library book availability"
                 >
 
-                    <div class="book-icon">
+                    <div
+                        class="book-icon"
+                        aria-hidden="true"
+                    >
                         📖
                     </div>
 
@@ -105,7 +128,11 @@
 
         <!-- ==================== BOOKS ==================== -->
 
-        <section id="books" class="books-section">
+        <section
+            id="books"
+            class="books-section"
+            aria-labelledby="books-title"
+        >
 
             <div class="container">
 
@@ -115,7 +142,7 @@
                         OUR COLLECTION
                     </span>
 
-                    <h2>
+                    <h2 id="books-title">
                         Library Books
                     </h2>
 
@@ -128,7 +155,11 @@
 
                 <!-- Search and Filter -->
 
-                <div class="book-controls">
+                <div
+                    class="book-controls"
+                    role="search"
+                    aria-label="Search and filter books"
+                >
 
                     <div class="search-box">
 
@@ -139,8 +170,9 @@
                         <input
                             type="search"
                             id="searchInput"
+                            name="search"
                             placeholder="Search by book title..."
-                            aria-label="Search books"
+                            autocomplete="off"
                         >
 
                     </div>
@@ -152,7 +184,10 @@
                             Category
                         </label>
 
-                        <select id="categoryFilter">
+                        <select
+                            id="categoryFilter"
+                            name="category"
+                        >
 
                             <option value="all">
                                 All Categories
@@ -188,6 +223,7 @@
                     class="status-message"
                     role="status"
                     aria-live="polite"
+                    aria-atomic="true"
                     hidden
                 ></div>
 
@@ -197,6 +233,7 @@
                 <div
                     id="bookGrid"
                     class="book-grid"
+                    aria-live="polite"
                 ></div>
 
             </div>
@@ -204,11 +241,12 @@
         </section>
 
 
-        <!-- ==================== DAY 6 TASK 1 API ==================== -->
+        <!-- ==================== API ==================== -->
 
         <section
             id="api-section"
             class="api-section"
+            aria-labelledby="api-title"
         >
 
             <div class="container">
@@ -219,7 +257,7 @@
                         EXTERNAL API
                     </span>
 
-                    <h2>
+                    <h2 id="api-title">
                         Explore Characters
                     </h2>
 
@@ -244,9 +282,12 @@
                     <input
                         type="number"
                         id="characterLimit"
+                        name="characterLimit"
                         min="1"
                         max="20"
+                        inputmode="numeric"
                         placeholder="Enter 1-20"
+                        aria-describedby="apiSubtitle apiStatus"
                     >
 
                     <button
@@ -265,6 +306,7 @@
                     id="apiStatus"
                     role="status"
                     aria-live="polite"
+                    aria-atomic="true"
                 ></p>
 
 
@@ -272,6 +314,7 @@
 
                 <div
                     id="characterContainer"
+                    aria-live="polite"
                 ></div>
 
             </div>
@@ -284,6 +327,7 @@
         <section
             id="categories"
             class="categories-section"
+            aria-labelledby="categories-title"
         >
 
             <div class="container">
@@ -294,22 +338,33 @@
                         BROWSE
                     </span>
 
-                    <h2>
+                    <h2 id="categories-title">
                         Book Categories
                     </h2>
+
+                    <p>
+                        Select a category to filter the library books.
+                    </p>
 
                 </div>
 
 
-                <div class="category-grid">
+                <div
+                    class="category-grid"
+                    role="group"
+                    aria-label="Book category filters"
+                >
 
                     <button
                         type="button"
                         class="category-card micro-card"
                         data-category="Technology"
+                        aria-label="Filter books by Technology category"
                     >
 
-                        <span>💻</span>
+                        <span aria-hidden="true">
+                            💻
+                        </span>
 
                         <h3>
                             Technology
@@ -326,9 +381,12 @@
                         type="button"
                         class="category-card micro-card"
                         data-category="Science"
+                        aria-label="Filter books by Science category"
                     >
 
-                        <span>🔬</span>
+                        <span aria-hidden="true">
+                            🔬
+                        </span>
 
                         <h3>
                             Science
@@ -345,9 +403,12 @@
                         type="button"
                         class="category-card micro-card"
                         data-category="Fiction"
+                        aria-label="Filter books by Fiction category"
                     >
 
-                        <span>📖</span>
+                        <span aria-hidden="true">
+                            📖
+                        </span>
 
                         <h3>
                             Fiction
@@ -364,9 +425,12 @@
                         type="button"
                         class="category-card micro-card"
                         data-category="Education"
+                        aria-label="Filter books by Education category"
                     >
 
-                        <span>📚</span>
+                        <span aria-hidden="true">
+                            📚
+                        </span>
 
                         <h3>
                             Education
@@ -390,6 +454,7 @@
         <section
             id="about"
             class="about-section"
+            aria-labelledby="about-title"
         >
 
             <div class="container about-content">
@@ -400,7 +465,7 @@
                         ABOUT US
                     </span>
 
-                    <h2>
+                    <h2 id="about-title">
                         Manage Your Library Easily
                     </h2>
 
@@ -432,21 +497,25 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="modalTitle"
+            aria-describedby="modalDescription"
         >
 
             <button
                 type="button"
                 id="closeModal"
                 class="close-modal"
-                aria-label="Close book details"
+                aria-label="Close book details dialog"
             >
-                &times;
+                <span aria-hidden="true">
+                    &times;
+                </span>
             </button>
 
 
             <div
                 id="modalIcon"
                 class="modal-icon"
+                aria-hidden="true"
             >
                 📖
             </div>
@@ -476,26 +545,33 @@
     </div>
 
 
-    <!-- ==================== TASK 2 TOAST ==================== -->
+    <!-- ==================== TOAST ==================== -->
 
     <div
         id="toastContainer"
         class="toast-container"
+        role="region"
+        aria-label="Notifications"
         aria-live="polite"
         aria-atomic="true"
     ></div>
 
 
-    <!-- ==================== TASK 2 LOADING PANEL ==================== -->
+    <!-- ==================== LOADING PANEL ==================== -->
 
     <div
         id="loadingPanel"
         class="loading-panel"
         hidden
-        aria-hidden="true"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
     >
 
-        <div class="loading-spinner"></div>
+        <div
+            class="loading-spinner"
+            aria-hidden="true"
+        ></div>
 
         <p id="loadingText">
             Loading...
@@ -519,7 +595,7 @@
     </footer>
 
 
-    <!-- ==================== VITE JAVASCRIPT ==================== -->
+    <!-- ==================== JAVASCRIPT ==================== -->
 
     <script type="module" src="/script.js"></script>
 
