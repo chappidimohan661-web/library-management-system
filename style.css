@@ -1,5 +1,7 @@
 css
-/* ---------- General ---------- */
+/* =====================================================
+   GENERAL
+   ===================================================== */
 
 * {
     margin: 0;
@@ -25,12 +27,17 @@ body {
 }
 
 
-/* ---------- Header ---------- */
+/* =====================================================
+   HEADER
+   ===================================================== */
 
 .site-header {
     background: #ffffff;
     border-bottom: 1px solid #e5e7eb;
     padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header-content {
@@ -50,6 +57,10 @@ body {
     font-size: 14px;
 }
 
+.logo-subtitle {
+    animation: subtitleFade 1s ease both;
+}
+
 nav {
     display: flex;
     gap: 25px;
@@ -59,14 +70,33 @@ nav a {
     text-decoration: none;
     color: #374151;
     font-weight: 600;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #2563eb;
+    transition: width 0.25s ease;
 }
 
 nav a:hover {
     color: #2563eb;
 }
 
+nav a:hover::after {
+    width: 100%;
+}
 
-/* ---------- Hero ---------- */
+
+/* =====================================================
+   HERO
+   ===================================================== */
 
 .hero {
     padding: 80px 0;
@@ -93,42 +123,21 @@ nav a:hover {
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 15px;
+    animation: fadeSlideDown 0.7s ease both;
 }
 
 .hero h2 {
     font-size: 48px;
     line-height: 1.15;
     margin-bottom: 20px;
+    animation: fadeSlideUp 0.8s ease both;
 }
 
-.hero-text p {
+.hero-subtitle {
     color: #6b7280;
     max-width: 600px;
     margin-bottom: 25px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 22px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.primary-btn {
-    background: #2563eb;
-    color: #ffffff;
-}
-
-.secondary-btn {
-    background: #ffffff;
-    color: #2563eb;
-    border: 1px solid #2563eb;
+    animation: subtitleLoad 1s ease 0.2s both;
 }
 
 .hero-card {
@@ -138,11 +147,27 @@ nav a:hover {
     text-align: center;
     min-width: 220px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    animation: cardEntrance 0.9s ease 0.2s both;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero-card:hover,
+.hero-card:focus {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+    outline: none;
 }
 
 .book-icon {
     font-size: 60px;
     margin-bottom: 10px;
+    transition: transform 0.4s ease;
+}
+
+.hero-card:hover .book-icon {
+    transform: rotate(-8deg) scale(1.08);
 }
 
 .hero-card h3 {
@@ -151,7 +176,9 @@ nav a:hover {
 }
 
 
-/* ---------- Sections ---------- */
+/* =====================================================
+   SECTIONS
+   ===================================================== */
 
 .books-section,
 .categories-section,
@@ -179,10 +206,19 @@ nav a:hover {
 
 .section-heading p {
     color: #6b7280;
+    animation: subtitleLoad 0.8s ease both;
+}
+
+.section-subtitle {
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
 }
 
 
-/* ---------- Search and Filter ---------- */
+/* =====================================================
+   SEARCH AND FILTER
+   ===================================================== */
 
 .book-controls {
     display: flex;
@@ -213,24 +249,28 @@ nav a:hover {
     border-radius: 8px;
     font-size: 15px;
     background: #ffffff;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
 }
 
-.search-box input {
-    width: 280px;
-}
-
-.filter-box select {
-    min-width: 180px;
+.search-box input:hover,
+.filter-box select:hover {
+    transform: translateY(-2px);
 }
 
 .search-box input:focus,
 .filter-box select:focus {
-    outline: 2px solid #93c5fd;
+    outline: none;
     border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
 
-/* ---------- Status ---------- */
+/* =====================================================
+   STATUS
+   ===================================================== */
 
 .status-message {
     text-align: center;
@@ -239,10 +279,13 @@ nav a:hover {
     padding: 12px;
     border-radius: 8px;
     margin: 20px 0;
+    animation: toastIn 0.35s ease both;
 }
 
 
-/* ---------- Books ---------- */
+/* =====================================================
+   BOOKS
+   ===================================================== */
 
 .book-grid {
     display: grid;
@@ -256,12 +299,17 @@ nav a:hover {
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    animation: cardEntrance 0.5s ease both;
 }
 
 .book-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.11);
+    border-color: #bfdbfe;
 }
 
 .book-cover {
@@ -271,6 +319,13 @@ nav a:hover {
     justify-content: center;
     background: #eff6ff;
     font-size: 60px;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.book-card:hover .book-cover {
+    background: #dbeafe;
 }
 
 .book-info {
@@ -316,14 +371,26 @@ nav a:hover {
     background: #2563eb;
     color: #ffffff;
     font-weight: bold;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .view-book:hover {
     background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+}
+
+.view-book:active {
+    transform: translateY(0) scale(0.97);
 }
 
 
-/* ---------- Day 6 Task 1 - External API ---------- */
+/* =====================================================
+   DAY 6 TASK 1 - EXTERNAL API
+   ===================================================== */
 
 .api-section {
     background: #f8fafc;
@@ -350,11 +417,20 @@ nav a:hover {
     border-radius: 8px;
     font-size: 15px;
     background: #ffffff;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.api-controls input:hover {
+    transform: translateY(-2px);
 }
 
 .api-controls input:focus {
-    outline: 2px solid #93c5fd;
+    outline: none;
     border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
 #loadCharactersBtn {
@@ -366,10 +442,20 @@ nav a:hover {
     color: #ffffff;
     font-size: 15px;
     font-weight: bold;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 #loadCharactersBtn:hover {
     background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+#loadCharactersBtn:active {
+    transform: scale(0.97);
 }
 
 #apiStatus {
@@ -377,6 +463,9 @@ nav a:hover {
     text-align: center;
     margin: 20px 0;
     font-weight: 600;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
 }
 
 #characterContainer {
@@ -392,17 +481,25 @@ nav a:hover {
     border: 1px solid #e5e7eb;
     background: #ffffff;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: cardEntrance 0.5s ease both;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .character-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-7px) scale(1.01);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.11);
 }
 
 .character-card img {
     width: 100%;
     display: block;
+    transition: transform 0.4s ease;
+}
+
+.character-card:hover img {
+    transform: scale(1.04);
 }
 
 .character-info {
@@ -420,7 +517,9 @@ nav a:hover {
 }
 
 
-/* ---------- Categories ---------- */
+/* =====================================================
+   CATEGORIES
+   ===================================================== */
 
 .categories-section {
     background: #ffffff;
@@ -439,16 +538,30 @@ nav a:hover {
     border-radius: 14px;
     text-align: center;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
 }
 
 .category-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+    border-color: #bfdbfe;
+}
+
+.category-card:active {
+    transform: translateY(-2px) scale(0.98);
 }
 
 .category-card span {
+    display: inline-block;
     font-size: 45px;
+    transition: transform 0.35s ease;
+}
+
+.category-card:hover span {
+    transform: scale(1.15) rotate(-5deg);
 }
 
 .category-card h3 {
@@ -460,7 +573,9 @@ nav a:hover {
 }
 
 
-/* ---------- About ---------- */
+/* =====================================================
+   ABOUT
+   ===================================================== */
 
 .about-section {
     background: #eff6ff;
@@ -483,7 +598,9 @@ nav a:hover {
 }
 
 
-/* ---------- Popup ---------- */
+/* =====================================================
+   POPUP
+   ===================================================== */
 
 .modal {
     position: fixed;
@@ -503,6 +620,7 @@ nav a:hover {
     border-radius: 16px;
     text-align: center;
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    animation: modalIn 0.3s ease both;
 }
 
 .close-modal {
@@ -514,10 +632,12 @@ nav a:hover {
     font-size: 30px;
     cursor: pointer;
     color: #374151;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .close-modal:hover {
     color: #dc2626;
+    transform: rotate(90deg);
 }
 
 .modal-icon {
@@ -540,7 +660,108 @@ nav a:hover {
 }
 
 
-/* ---------- Footer ---------- */
+/* =====================================================
+   TASK 2 - TOAST
+   ===================================================== */
+
+.toast-container {
+    position: fixed;
+    top: 85px;
+    right: 25px;
+    width: min(360px, calc(100% - 40px));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.toast {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #2563eb;
+    border-radius: 10px;
+    padding: 15px 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+    pointer-events: auto;
+    animation: toastIn 0.35s ease both;
+}
+
+.toast.success {
+    border-left-color: #16a34a;
+}
+
+.toast.error {
+    border-left-color: #dc2626;
+}
+
+.toast.warning {
+    border-left-color: #d97706;
+}
+
+.toast.info {
+    border-left-color: #2563eb;
+}
+
+.toast-title {
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.toast-message {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.toast-close {
+    float: right;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    color: #6b7280;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.toast-close:hover {
+    color: #111827;
+    transform: scale(1.15);
+}
+
+
+/* =====================================================
+   LOADING PANEL
+   ===================================================== */
+
+.loading-panel {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.88);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 11000;
+}
+
+.loading-spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-panel p {
+    color: #374151;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
 
 .site-footer {
     background: #111827;
@@ -550,7 +771,117 @@ nav a:hover {
 }
 
 
-/* ---------- Responsive ---------- */
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+@keyframes subtitleLoad {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes subtitleFade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modalIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes toastIn {
+    0% {
+        opacity: 0;
+        transform: translateX(30px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
 
 @media (max-width: 900px) {
 
@@ -584,10 +915,6 @@ nav a:hover {
         text-align: center;
     }
 
-    .hero-buttons {
-        justify-content: center;
-    }
-
     .hero h2 {
         font-size: 38px;
     }
@@ -598,6 +925,11 @@ nav a:hover {
 
     #characterContainer {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toast-container {
+        top: 75px;
+        right: 15px;
     }
 }
 
@@ -614,10 +946,6 @@ nav a:hover {
 
     .hero h2 {
         font-size: 32px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
     }
 
     .book-grid {
@@ -657,4 +985,49 @@ nav a:hover {
     #characterContainer {
         grid-template-columns: 1fr;
     }
+
+    .hero-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toast-container {
+        width: calc(100% - 30px);
+        right: 15px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================================
+   GLOBAL HIDDEN FIX
+   ===================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================
+   FIX LOADING SCREEN
+   ===================================================== */
+
+.loading-panel {
+    display: none !important;
 }
