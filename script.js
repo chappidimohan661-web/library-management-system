@@ -1,6 +1,8 @@
 "use strict";
 
-/* ---------- Library Data ---------- */
+/* =====================================================
+   LIBRARY DATA
+   ===================================================== */
 
 const books = [
     {
@@ -16,7 +18,7 @@ const books = [
         title: "World of Science",
         category: "Science",
         icon: "📗",
-        description: "Discover interesting facts about science and nature.",
+        description: "Explore interesting concepts and discoveries in science.",
         status: "Available"
     },
     {
@@ -24,7 +26,7 @@ const books = [
         title: "The Great Adventure",
         category: "Fiction",
         icon: "📕",
-        description: "A fascinating story filled with exciting adventures.",
+        description: "A fascinating fictional journey full of adventure.",
         status: "Available"
     },
     {
@@ -32,7 +34,7 @@ const books = [
         title: "Learning Made Easy",
         category: "Education",
         icon: "📚",
-        description: "A simple guide to effective learning and education.",
+        description: "Simple techniques to make learning easier and better.",
         status: "Available"
     },
     {
@@ -40,7 +42,7 @@ const books = [
         title: "Artificial Intelligence Basics",
         category: "Technology",
         icon: "💻",
-        description: "An introduction to artificial intelligence concepts.",
+        description: "An introduction to the basic concepts of artificial intelligence.",
         status: "Available"
     },
     {
@@ -48,22 +50,26 @@ const books = [
         title: "Exploring Nature",
         category: "Science",
         icon: "🔬",
-        description: "Explore the wonders of nature and the environment.",
+        description: "Discover the beauty and wonders of the natural world.",
         status: "Available"
     }
 ];
 
 
-/* ---------- DOM Elements ---------- */
+/* =====================================================
+   DOM ELEMENTS
+   ===================================================== */
 
 const bookGrid = document.getElementById("bookGrid");
+const bookCount = document.getElementById("bookCount");
+
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const statusMessage = document.getElementById("statusMessage");
-const bookCount = document.getElementById("bookCount");
 
 const bookModal = document.getElementById("bookModal");
 const closeModal = document.getElementById("closeModal");
+
 const modalIcon = document.getElementById("modalIcon");
 const modalTitle = document.getElementById("modalTitle");
 const modalCategory = document.getElementById("modalCategory");
@@ -71,44 +77,52 @@ const modalDescription = document.getElementById("modalDescription");
 const modalStatus = document.getElementById("modalStatus");
 
 
-/* ---------- Error Handling ---------- */
+/* =====================================================
+   DAY 6 TASK 1 - API ELEMENTS
+   ===================================================== */
 
-function showError(message) {
-    console.error("Library System Error:", message);
+const characterLimit =
+    document.getElementById("characterLimit");
 
-    if (statusMessage) {
-        statusMessage.hidden = false;
-        statusMessage.textContent = message;
-    }
-}
+const loadCharactersBtn =
+    document.getElementById("loadCharactersBtn");
+
+const apiStatus =
+    document.getElementById("apiStatus");
+
+const characterContainer =
+    document.getElementById("characterContainer");
 
 
-/* ---------- Display Books ---------- */
+/* =====================================================
+   DISPLAY BOOKS
+   ===================================================== */
 
 function displayBooks(bookList) {
-
-    if (!bookGrid) {
-        showError("Book section could not be loaded.");
-        return;
-    }
 
     bookGrid.innerHTML = "";
 
     if (bookList.length === 0) {
-        statusMessage.hidden = false;
+
         statusMessage.textContent =
-            "No books found. Try another search or category.";
+            "No books found.";
+
+        statusMessage.hidden = false;
+
         return;
     }
 
     statusMessage.hidden = true;
 
+
     bookList.forEach(function (book) {
 
-        const article = document.createElement("article");
-        article.className = "book-card";
+        const card =
+            document.createElement("article");
 
-        article.innerHTML = `
+        card.className = "book-card";
+
+        card.innerHTML = `
             <div class="book-cover">
                 ${book.icon}
             </div>
@@ -119,18 +133,25 @@ function displayBooks(bookList) {
                     ${book.category}
                 </span>
 
-                <h3>${book.title}</h3>
+                <h3>
+                    ${book.title}
+                </h3>
 
-                <p>${book.description}</p>
+                <p>
+                    ${book.description}
+                </p>
 
                 <div class="book-footer">
 
-                    <span>${book.status}</span>
+                    <span>
+                        ${book.status}
+                    </span>
 
                     <button
                         type="button"
                         class="view-book"
-                        data-id="${book.id}">
+                        data-id="${book.id}"
+                    >
                         View Book
                     </button>
 
@@ -139,166 +160,141 @@ function displayBooks(bookList) {
             </div>
         `;
 
-        bookGrid.appendChild(article);
+        bookGrid.appendChild(card);
+    });
+
+
+    /* View Book buttons */
+
+    const viewButtons =
+        document.querySelectorAll(".view-book");
+
+    viewButtons.forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const bookId =
+                    Number(button.dataset.id);
+
+                openBookModal(bookId);
+            }
+        );
     });
 }
 
 
-/* ---------- Search and Filter ---------- */
+/* =====================================================
+   BOOK COUNT
+   ===================================================== */
+
+function updateBookCount() {
+
+    bookCount.textContent = books.length;
+}
+
+
+/* =====================================================
+   SEARCH AND FILTER
+   ===================================================== */
 
 function filterBooks() {
 
-    const searchTerm =
-        searchInput.value.trim().toLowerCase();
+    const searchText =
+        searchInput.value.toLowerCase().trim();
 
     const selectedCategory =
         categoryFilter.value;
 
-    const filteredBooks = books.filter(function (book) {
 
-        const matchesSearch =
-            book.title.toLowerCase().includes(searchTerm);
+    const filteredBooks =
+        books.filter(function (book) {
 
-        const matchesCategory =
-            selectedCategory === "all" ||
-            book.category === selectedCategory;
+            const matchesSearch =
+                book.title
+                    .toLowerCase()
+                    .includes(searchText);
 
-        return matchesSearch && matchesCategory;
-    });
+            const matchesCategory =
+                selectedCategory === "all" ||
+                book.category === selectedCategory;
+
+            return matchesSearch && matchesCategory;
+        });
+
 
     displayBooks(filteredBooks);
 }
 
 
-/* ---------- Open Book Popup ---------- */
+/* =====================================================
+   BOOK MODAL
+   ===================================================== */
 
-function openBook(bookId) {
+function openBookModal(bookId) {
 
-    const book = books.find(function (item) {
-        return item.id === Number(bookId);
-    });
+    const book =
+        books.find(function (item) {
+            return item.id === bookId;
+        });
+
 
     if (!book) {
-        console.error("Book not found:", bookId);
         return;
     }
 
-    modalIcon.textContent = book.icon;
-    modalTitle.textContent = book.title;
+
+    modalIcon.textContent =
+        book.icon;
+
+    modalTitle.textContent =
+        book.title;
+
     modalCategory.textContent =
-        "Category: " + book.category;
+        `Category: ${book.category}`;
+
     modalDescription.textContent =
         book.description;
+
     modalStatus.textContent =
-        "Status: " + book.status;
+        `Status: ${book.status}`;
+
 
     bookModal.hidden = false;
-
-    /* Make popup visible */
-    bookModal.style.display = "flex";
 }
 
 
-/* ---------- Close Popup ---------- */
+/* =====================================================
+   CLOSE MODAL
+   ===================================================== */
 
 function closeBookModal() {
 
-    if (bookModal) {
-        bookModal.hidden = true;
-        bookModal.style.display = "none";
+    bookModal.hidden = true;
+}
+
+
+closeModal.addEventListener(
+    "click",
+    closeBookModal
+);
+
+
+bookModal.addEventListener(
+    "click",
+    function (event) {
+
+        if (event.target === bookModal) {
+            closeBookModal();
+        }
     }
-}
+);
 
 
-/* ---------- Search ---------- */
-
-if (searchInput) {
-    searchInput.addEventListener("input", filterBooks);
-}
-
-
-/* ---------- Category Filter ---------- */
-
-if (categoryFilter) {
-    categoryFilter.addEventListener("change", filterBooks);
-}
-
-
-/* ---------- View Book Button ---------- */
-
-if (bookGrid) {
-
-    bookGrid.addEventListener("click", function (event) {
-
-        const button =
-            event.target.closest(".view-book");
-
-        if (!button) {
-            return;
-        }
-
-        const bookId = button.getAttribute("data-id");
-
-        openBook(bookId);
-    });
-}
-
-
-/* ---------- Category Cards ---------- */
-
-document
-    .querySelectorAll(".category-card")
-    .forEach(function (card) {
-
-        card.addEventListener("click", function () {
-
-            const category =
-                card.getAttribute("data-category");
-
-            if (categoryFilter) {
-                categoryFilter.value = category;
-                filterBooks();
-            }
-
-            const booksSection =
-                document.getElementById("books");
-
-            if (booksSection) {
-                booksSection.scrollIntoView({
-                    behavior: "smooth"
-                });
-            }
-        });
-    });
-
-
-/* ---------- Close Button ---------- */
-
-if (closeModal) {
-    closeModal.addEventListener(
-        "click",
-        closeBookModal
-    );
-}
-
-
-/* ---------- Click Outside Popup ---------- */
-
-if (bookModal) {
-
-    bookModal.addEventListener(
-        "click",
-        function (event) {
-
-            if (event.target === bookModal) {
-                closeBookModal();
-            }
-        }
-    );
-}
-
-
-/* ---------- Escape Key ---------- */
+/* =====================================================
+   ESCAPE KEY
+   ===================================================== */
 
 document.addEventListener(
     "keydown",
@@ -311,30 +307,231 @@ document.addEventListener(
 );
 
 
-/* ---------- Initial Load ---------- */
+/* =====================================================
+   SEARCH EVENT
+   ===================================================== */
 
-function initializeLibrary() {
+searchInput.addEventListener(
+    "input",
+    filterBooks
+);
+
+
+/* =====================================================
+   CATEGORY FILTER EVENT
+   ===================================================== */
+
+categoryFilter.addEventListener(
+    "change",
+    filterBooks
+);
+
+
+/* =====================================================
+   CATEGORY CARDS
+   ===================================================== */
+
+const categoryCards =
+    document.querySelectorAll(".category-card");
+
+
+categoryCards.forEach(function (card) {
+
+    card.addEventListener(
+        "click",
+        function () {
+
+            const category =
+                card.dataset.category;
+
+            categoryFilter.value =
+                category;
+
+            filterBooks();
+
+            document
+                .getElementById("books")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+        }
+    );
+});
+
+
+/* =====================================================
+   DAY 6 TASK 1
+   ASYNCHRONOUS FETCH OPERATIONS
+   ===================================================== */
+
+async function loadCharacters() {
+
+    const limit =
+        Number(characterLimit.value);
+
+
+    /* ---------- Validation ---------- */
+
+    if (!characterLimit.value.trim()) {
+
+        apiStatus.textContent =
+            "Please enter the number of characters.";
+
+        characterContainer.innerHTML = "";
+
+        return;
+    }
+
+
+    if (!Number.isInteger(limit)) {
+
+        apiStatus.textContent =
+            "Please enter a valid whole number.";
+
+        characterContainer.innerHTML = "";
+
+        return;
+    }
+
+
+    if (limit < 1 || limit > 20) {
+
+        apiStatus.textContent =
+            "Please enter a number between 1 and 20.";
+
+        characterContainer.innerHTML = "";
+
+        return;
+    }
+
+
+    /* ---------- Loading ---------- */
+
+    apiStatus.textContent =
+        "Loading characters...";
+
+    characterContainer.innerHTML = "";
+
 
     try {
 
-        if (bookCount) {
-            bookCount.textContent = books.length;
+        /* ---------- Fetch API ---------- */
+
+        const response =
+            await fetch(
+                "https://rickandmortyapi.com/api/character"
+            );
+
+
+        /* ---------- Check Response ---------- */
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to fetch character data."
+            );
         }
 
-        displayBooks(books);
+
+        /* ---------- Convert to JSON ---------- */
+
+        const data =
+            await response.json();
+
+
+        /* ---------- Get Characters ---------- */
+
+        const characters =
+            data.results.slice(0, limit);
+
+
+        /* ---------- Display Characters ---------- */
+
+        characters.forEach(function (character) {
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "character-card";
+
+            card.innerHTML = `
+                <img
+                    src="${character.image}"
+                    alt="${character.name}"
+                >
+
+                <div class="character-info">
+
+                    <h3>
+                        ${character.name}
+                    </h3>
+
+                    <p>
+                        Species: ${character.species}
+                    </p>
+
+                    <p>
+                        Status: ${character.status}
+                    </p>
+
+                    <p>
+                        Gender: ${character.gender}
+                    </p>
+
+                </div>
+            `;
+
+            characterContainer.appendChild(card);
+        });
+
+
+        /* ---------- Success ---------- */
+
+        apiStatus.textContent =
+            `${characters.length} character(s) loaded successfully.`;
+
 
     } catch (error) {
 
         console.error(
-            "Library initialization error:",
+            "API Error:",
             error
         );
 
-        showError(
-            "Library could not be loaded."
-        );
+        apiStatus.textContent =
+            "Something went wrong while loading data.";
     }
 }
 
+
+/* =====================================================
+   API BUTTON EVENT
+   ===================================================== */
+
+if (loadCharactersBtn) {
+
+    loadCharactersBtn.addEventListener(
+        "click",
+        loadCharacters
+    );
+}
+
+
+/* =====================================================
+   INITIALIZE LIBRARY
+   ===================================================== */
+
+function initializeLibrary() {
+
+    displayBooks(books);
+
+    updateBookCount();
+}
+
+
+/* =====================================================
+   START
+   ===================================================== */
 
 initializeLibrary();
