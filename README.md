@@ -82,6 +82,74 @@ The following were verified:
 - API character loading works correctly
 - Touch interactions work without unwanted layout jumps
 
+## 📌 Day 8 - Task 1
+
+### 💾 State Persistence using Local Storage
+
+The Library Management System was enhanced with **state persistence** using browser storage APIs.
+
+### 💾 State Persistence Features
+
+- Search input is persisted using `localStorage`
+- Category filter selection is persisted using `localStorage`
+- Bookmarks are persisted using `localStorage`
+- Character limit input is persisted using `sessionStorage`
+- Saved state is restored automatically when the application loads
+- Bookmark state remains available after page refresh
+- Filter selections remain available after page refresh
+- Character input is restored during the browser session
+- Invalid or corrupted stored data is handled safely
+- Storage operations include error handling
+
+### 🔖 Bookmark Feature
+
+Users can save books using the **Save** button.
+
+Bookmarked book IDs are stored using:
+
+```javascript
+localStorage
+```
+
+The bookmark state is restored when the application starts.
+
+### 🔍 Search and Filter Persistence
+
+The selected search text and category filter are stored in `localStorage`.
+
+When the application is refreshed, the previous filter state is restored automatically.
+
+### 🌐 Session Storage
+
+The character limit input used by the API section is stored using:
+
+```javascript
+sessionStorage
+```
+
+This allows the value to remain available during the current browser session.
+
+### 🛡️ Storage Error Handling
+
+Storage operations are wrapped with error handling to prevent application failure if browser storage is unavailable or contains invalid data.
+
+### 🎯 Day 8 Task 1 Learning Outcomes
+
+Through this task, the following concepts were implemented:
+
+- `localStorage`
+- `sessionStorage`
+- JSON serialization
+- JSON parsing
+- State persistence
+- Bookmark persistence
+- Form/input persistence
+- Search state persistence
+- Filter state persistence
+- Storage error handling
+- Restoring application state
+- Browser storage APIs
+
 ## ✨ Features
 
 ### 📖 Library Features
@@ -91,6 +159,7 @@ The following were verified:
 - Filter books by category
 - Interactive category cards
 - Dynamic book count
+- Save and restore bookmarked books
 - View book details using a popup modal
 - Close popup using the close button
 - Close popup using the `Escape` key
@@ -156,6 +225,8 @@ The following were verified:
 - Async/Await
 - REST API
 - JSON
+- Local Storage
+- Session Storage
 - Flexbox
 - CSS Grid
 - Responsive Web Design
@@ -214,8 +285,19 @@ library-management-system/
 2. Users can search for books using the search box.
 3. Users can filter books by category.
 4. Category cards can also be used to filter books.
-5. Clicking **View Book** opens a detailed book modal.
-6. The modal can be closed using the close button, `Escape` key, or outside click.
+5. Users can save books as bookmarks.
+6. Bookmark state is stored using `localStorage`.
+7. Clicking **View Book** opens a detailed book modal.
+8. The modal can be closed using the close button, `Escape` key, or outside click.
+
+### State Persistence
+
+1. Search text is saved to `localStorage`.
+2. Category selection is saved to `localStorage`.
+3. Bookmarked book IDs are saved to `localStorage`.
+4. Character limit is saved to `sessionStorage`.
+5. Saved values are restored when the application loads.
+6. Storage errors are handled safely.
 
 ### API Section
 
@@ -298,6 +380,10 @@ Through this project, the following concepts were implemented:
 - Input validation
 - Error handling
 - Dynamic content rendering
+- Local Storage
+- Session Storage
+- State persistence
+- Bookmark persistence
 - Vite development environment
 - Vite configuration
 - Environment variables
@@ -308,17 +394,18 @@ Through this project, the following concepts were implemented:
 
 **Completed**
 
-The Library Management System successfully combines interactive library features, accessibility improvements, asynchronous API operations, responsive mobile-first layouts, touch-friendly interactions, and Vite-based development configuration.
+The Library Management System successfully combines interactive library features, accessibility improvements, asynchronous API operations, responsive mobile-first layouts, touch-friendly interactions, Vite-based development configuration, and browser state persistence.
 
-The project has been tested on a **375 × 642 mobile viewport** and verified for responsive layout and touch interaction behavior.
+The project has been tested on a **375 × 642 mobile viewport** and verified for responsive layout, touch interaction, and state persistence.
 
 ## 👨‍💻 Project
 
 **Library Management System**
 
-Built as part of:
+**Built as part of:**
 
 - **Day 6 Task 1 – Asynchronous Fetch Operations**
 - **Day 6 Task 2 – Interactive and Accessible Web Application**
 - **Day 7 Task 1 – Vite Configuration Environments**
 - **Day 7 Task 2 – Mobile Breakpoint Layouts**
+- **Day 8 Task 1 – State Persistence Local Storage**

@@ -10,6 +10,18 @@ const APP_VERSION = import.meta.env.VITE_APP_VERSION;
 
 
 /* =====================================================
+   DAY 8 TASK 1 - STORAGE KEYS
+   ===================================================== */
+
+const STORAGE_KEYS = {
+    search: "library_search",
+    category: "library_category",
+    bookmarks: "library_bookmarks",
+    characterLimit: "library_character_limit"
+};
+
+
+/* =====================================================
    LIBRARY DATA
    ===================================================== */
 
@@ -66,6 +78,13 @@ const books = [
 
 
 /* =====================================================
+   DAY 8 TASK 1 - BOOKMARK STATE
+   ===================================================== */
+
+let bookmarkedBooks = loadBookmarks();
+
+
+/* =====================================================
    DOM ELEMENTS
    ===================================================== */
 
@@ -104,6 +123,105 @@ const characterContainer =
 
 
 /* =====================================================
+   DAY 8 TASK 1 - LOAD BOOKMARKS
+   ===================================================== */
+
+function loadBookmarks() {
+
+    try {
+
+        const savedBookmarks =
+            localStorage.getItem(
+                STORAGE_KEYS.bookmarks
+            );
+
+        if (!savedBookmarks) {
+            return [];
+        }
+
+        const parsedBookmarks =
+            JSON.parse(savedBookmarks);
+
+        if (!Array.isArray(parsedBookmarks)) {
+            return [];
+        }
+
+        return parsedBookmarks
+            .map(Number)
+            .filter(function (id) {
+                return Number.isInteger(id);
+            });
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load bookmarks:",
+            error
+        );
+
+        return [];
+    }
+}
+
+
+/* =====================================================
+   DAY 8 TASK 1 - SAVE BOOKMARKS
+   ===================================================== */
+
+function saveBookmarks() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEYS.bookmarks,
+            JSON.stringify(bookmarkedBooks)
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to save bookmarks:",
+            error
+        );
+    }
+}
+
+
+/* =====================================================
+   DAY 8 TASK 1 - CHECK BOOKMARK
+   ===================================================== */
+
+function isBookmarked(bookId) {
+
+    return bookmarkedBooks.includes(bookId);
+}
+
+
+/* =====================================================
+   DAY 8 TASK 1 - TOGGLE BOOKMARK
+   ===================================================== */
+
+function toggleBookmark(bookId) {
+
+    if (isBookmarked(bookId)) {
+
+        bookmarkedBooks =
+            bookmarkedBooks.filter(function (id) {
+                return id !== bookId;
+            });
+
+    } else {
+
+        bookmarkedBooks.push(bookId);
+    }
+
+    saveBookmarks();
+
+    filterBooks();
+}
+
+
+/* =====================================================
    DISPLAY BOOKS
    ===================================================== */
 
@@ -129,6 +247,9 @@ function displayBooks(bookList) {
             document.createElement("article");
 
         card.className = "book-card";
+
+        const bookmarked =
+            isBookmarked(book.id);
 
         card.innerHTML = `
             <div class="book-cover">
@@ -163,6 +284,15 @@ function displayBooks(bookList) {
                         View Book
                     </button>
 
+                    <button
+                        type="button"
+                        class="view-book bookmark-button"
+                        data-bookmark-id="${book.id}"
+                        aria-pressed="${bookmarked}"
+                    >
+                        ${bookmarked ? "★ Saved" : "☆ Save"}
+                    </button>
+
                 </div>
 
             </div>
@@ -172,12 +302,16 @@ function displayBooks(bookList) {
     });
 
 
-    /* View Book buttons */
+    /* ---------- View Book Buttons ---------- */
 
     const viewButtons =
         document.querySelectorAll(".view-book");
 
     viewButtons.forEach(function (button) {
+
+        if (button.classList.contains("bookmark-button")) {
+            return;
+        }
 
         button.addEventListener(
             "click",
@@ -187,6 +321,26 @@ function displayBooks(bookList) {
                     Number(button.dataset.id);
 
                 openBookModal(bookId);
+            }
+        );
+    });
+
+
+    /* ---------- Bookmark Buttons ---------- */
+
+    const bookmarkButtons =
+        document.querySelectorAll(".bookmark-button");
+
+    bookmarkButtons.forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const bookId =
+                    Number(button.dataset.bookmarkId);
+
+                toggleBookmark(bookId);
             }
         );
     });
@@ -204,6 +358,78 @@ function updateBookCount() {
 
 
 /* =====================================================
+   DAY 8 TASK 1 - SAVE FILTER STATE
+   ===================================================== */
+
+function saveFilterState() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEYS.search,
+            searchInput.value
+        );
+
+        localStorage.setItem(
+            STORAGE_KEYS.category,
+            categoryFilter.value
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to save filter state:",
+            error
+        );
+    }
+}
+
+
+/* =====================================================
+   DAY 8 TASK 1 - RESTORE FILTER STATE
+   ===================================================== */
+
+function restoreFilterState() {
+
+    try {
+
+        const savedSearch =
+            localStorage.getItem(
+                STORAGE_KEYS.search
+            );
+
+        const savedCategory =
+            localStorage.getItem(
+                STORAGE_KEYS.category
+            );
+
+        if (savedSearch !== null) {
+            searchInput.value = savedSearch;
+        }
+
+        if (
+            savedCategory !== null &&
+            Array.from(categoryFilter.options).some(
+                function (option) {
+                    return option.value === savedCategory;
+                }
+            )
+        ) {
+            categoryFilter.value =
+                savedCategory;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to restore filter state:",
+            error
+        );
+    }
+}
+
+
+/* =====================================================
    SEARCH AND FILTER
    ===================================================== */
 
@@ -214,6 +440,8 @@ function filterBooks() {
 
     const selectedCategory =
         categoryFilter.value;
+
+    saveFilterState();
 
     const filteredBooks =
         books.filter(function (book) {
@@ -363,6 +591,67 @@ categoryCards.forEach(function (card) {
 
 
 /* =====================================================
+   DAY 8 TASK 1 - CHARACTER INPUT STORAGE
+   ===================================================== */
+
+function saveCharacterLimit() {
+
+    try {
+
+        sessionStorage.setItem(
+            STORAGE_KEYS.characterLimit,
+            characterLimit.value
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to save character input:",
+            error
+        );
+    }
+}
+
+
+/* =====================================================
+   DAY 8 TASK 1 - RESTORE CHARACTER INPUT
+   ===================================================== */
+
+function restoreCharacterLimit() {
+
+    try {
+
+        const savedLimit =
+            sessionStorage.getItem(
+                STORAGE_KEYS.characterLimit
+            );
+
+        if (savedLimit !== null) {
+
+            characterLimit.value =
+                savedLimit;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to restore character input:",
+            error
+        );
+    }
+}
+
+
+if (characterLimit) {
+
+    characterLimit.addEventListener(
+        "input",
+        saveCharacterLimit
+    );
+}
+
+
+/* =====================================================
    DAY 6 TASK 1
    ASYNCHRONOUS FETCH OPERATIONS
    ===================================================== */
@@ -371,6 +660,11 @@ async function loadCharacters() {
 
     const limit =
         Number(characterLimit.value);
+
+
+    /* ---------- Save Input ---------- */
+
+    saveCharacterLimit();
 
 
     /* ---------- Validation ---------- */
@@ -418,7 +712,7 @@ async function loadCharacters() {
 
     try {
 
-        /* ---------- Fetch API using Vite environment variable ---------- */
+        /* ---------- Fetch API ---------- */
 
         const response =
             await fetch(
@@ -527,6 +821,10 @@ if (loadCharactersBtn) {
 
 function initializeLibrary() {
 
+    restoreFilterState();
+
+    restoreCharacterLimit();
+
     displayBooks(books);
 
     updateBookCount();
@@ -534,6 +832,8 @@ function initializeLibrary() {
     console.log(
         `${APP_NAME} v${APP_VERSION} initialized successfully.`
     );
+
+    filterBooks();
 }
 
 
