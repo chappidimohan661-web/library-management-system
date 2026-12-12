@@ -1,39 +1,54 @@
-# Library Management System
+# 📚 Library Management System
 
-A responsive and interactive Library Management System built using HTML5, CSS3, and Vanilla JavaScript.
+A responsive and interactive Library Management System built using **HTML5, CSS3, and Vanilla JavaScript**.
 
-## Day 6 - Task 1
+## 📌 Day 6 - Task 2
 
-This project adds asynchronous API operations using JavaScript `async/await` and the Rick and Morty API.
+This project extends the Library Management System with **interactive UI features, dynamic filtering, book details, modal interactions, accessibility improvements, and responsive design**.
 
-## Features
+The project also includes the **Day 6 Task 1 asynchronous Fetch API implementation** using the Rick and Morty API.
 
-### Library Features
+## ✨ Features
+
+### 📖 Library Features
 
 - Dynamic book display using JavaScript
-- Search books in real time
+- Real-time book search
 - Filter books by category
-- View book details using a popup modal
-- Close popup using close button
-- Close popup using Escape key
-- Close popup by clicking outside the modal
 - Interactive category cards
 - Dynamic book count
-- Responsive design for desktop, tablet, and mobile
+- View book details using a popup modal
+- Close popup using the close button
+- Close popup using the `Escape` key
+- Close popup by clicking outside the modal
+- Dynamic status messages
+- Responsive layout for desktop, tablet, and mobile devices
 
-### Asynchronous Fetch Operations
+### ♿ Accessibility Features
 
-- Fetch character data from an external API
+- Semantic HTML elements
+- Accessible buttons and controls
+- Keyboard-friendly interactions
+- Escape key support for closing the modal
+- Descriptive text for book and character images
+- Responsive and readable interface
+
+### 🌐 Asynchronous Fetch Operations
+
+- Fetch character data from an external REST API
 - Uses the Rick and Morty API
-- Uses `async/await`
-- Converts API response to JSON
-- Displays requested number of characters
-- Input validation for 1–20 characters
-- Loading status message
-- Error handling for failed API requests
+- Uses JavaScript `async/await`
+- Uses the Fetch API
+- Converts API response into JSON
+- Displays the requested number of characters
+- Validates user input
+- Accepts character limits from **1 to 20**
+- Displays loading status
+- Displays API success status
+- Handles API errors
 - Displays character image, name, species, status, and gender
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - HTML5
 - CSS3
@@ -44,14 +59,17 @@ This project adds asynchronous API operations using JavaScript `async/await` and
 - REST API
 - Flexbox
 - CSS Grid
+- Responsive Web Design
 
-## API Used
+## 🔗 API Used
 
-Rick and Morty API:
+**Rick and Morty API**
 
-https://rickandmortyapi.com/api/character
+`https://rickandmortyapi.com/api/character`
 
-## Project Structure
+The application fetches character information from the API and dynamically displays it on the webpage.
+
+## 📂 Project Structure
 
 ```text
 library-management-system/
@@ -62,12 +80,56 @@ library-management-system/
 └── README.md
 ```
 
-## How It Works
+## ⚙️ How It Works
 
-1. Enter the number of characters to load.
-2. Enter a value between 1 and 20.
-3. Click the **Load Characters** button.
-4. JavaScript sends an asynchronous request to the Rick and Morty API.
-5. The API response is converted into JSON.
-6. The requested characters are displayed dynamically on the page.
-7. If an error occurs, an appropriate error message is displayed.
+### Library Section
+
+1. Books are loaded dynamically using JavaScript.
+2. Users can search for books using the search box.
+3. Users can filter books by category.
+4. Category cards can also be used to filter books.
+5. Clicking **View Book** opens a detailed book modal.
+6. The modal can be closed using the close button, `Escape` key, or outside click.
+
+### API Section
+
+1. Navigate to the **API** section.
+2. Enter the number of characters to load.
+3. Enter a value between **1 and 20**.
+4. Click the **Load Characters** button.
+5. JavaScript sends an asynchronous request to the Rick and Morty API.
+6. The API response is converted into JSON.
+7. Character information is displayed dynamically.
+8. If the request fails, an appropriate error message is displayed.
+
+## 🎯 Learning Outcomes
+
+Through this project, the following concepts were implemented:
+
+- DOM manipulation
+- Event handling
+- Search and filtering
+- Modal interactions
+- Keyboard interactions
+- Accessibility
+- Responsive web design
+- Asynchronous JavaScript
+- `async` and `await`
+- Fetch API
+- REST API integration
+- JSON data handling
+- Input validation
+- Error handling
+- Dynamic content rendering
+
+## 🚀 Project Status
+
+**Completed**
+
+The Library Management System successfully combines interactive library features with asynchronous API operations and responsive user interface design.
+
+## 👨‍💻 Project
+
+**Library Management System**
+
+Built as part of the **Day 6 Task 2 – Interactive and Accessible Web Application**.
