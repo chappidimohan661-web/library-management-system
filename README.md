@@ -25,6 +25,63 @@ The project was configured with **Vite** to provide a modern development and bui
 - API URL configured through environment variables
 - Application name and version configured through environment variables
 
+## 📌 Day 7 - Task 2
+
+The project was enhanced with **Mobile Breakpoint Layouts** using a mobile-first responsive design approach.
+
+### 📱 Responsive Features Implemented
+
+- Mobile-first CSS layout
+- Responsive design for mobile, tablet, and desktop screens
+- Breakpoints for different screen sizes
+- Responsive navigation
+- Responsive hero section
+- Responsive search and filter controls
+- Responsive book card grid
+- Responsive category card grid
+- Responsive character card grid
+- Responsive API section
+- Responsive modal layout
+- Responsive About section
+- Responsive buttons and form controls
+- Prevents horizontal scrolling on small screens
+
+### 📐 Breakpoints Used
+
+- **Mobile:** Default mobile-first layout
+- **Tablet:** `min-width: 550px`
+- **Large Tablet / Small Desktop:** `min-width: 800px`
+- **Desktop:** `min-width: 1000px`
+
+### 👆 Touch and Hover Adaptation
+
+The project also uses CSS media queries to provide different interaction behavior for touch and mouse devices.
+
+Desktop hover effects are applied mainly when a device supports:
+
+```css
+@media (hover: hover) and (pointer: fine)
+```
+
+This prevents unnecessary hover effects on touch devices and provides a better mobile user experience.
+
+### 📱 Mobile Testing
+
+The responsive layout was tested using a **375 × 642** mobile viewport.
+
+The following were verified:
+
+- No horizontal scrolling
+- Books displayed correctly in a single-column layout
+- Search and filter controls fit the screen
+- Category cards fit correctly
+- Character cards fit correctly
+- Buttons are touch-friendly
+- Book modal works correctly
+- Category navigation works correctly
+- API character loading works correctly
+- Touch interactions work without unwanted layout jumps
+
 ## ✨ Features
 
 ### 📖 Library Features
@@ -49,6 +106,7 @@ The project was configured with **Vite** to provide a modern development and bui
 - Escape key support for closing the modal
 - Descriptive text for book and character images
 - Responsive and readable interface
+- Visible keyboard focus states
 
 ### 🌐 Asynchronous Fetch Operations
 
@@ -75,6 +133,18 @@ The project was configured with **Vite** to provide a modern development and bui
 - Environment-based configuration
 - API URL managed through `.env`
 
+### 📱 Responsive Design
+
+- Mobile-first approach
+- CSS Grid for responsive card layouts
+- Flexible form controls
+- Responsive buttons
+- Responsive modal
+- Mobile, tablet, and desktop breakpoints
+- Touch-friendly interactions
+- Mouse hover adaptation
+- No horizontal overflow on mobile screens
+
 ## 🛠️ Technologies Used
 
 - HTML5
@@ -89,6 +159,7 @@ The project was configured with **Vite** to provide a modern development and bui
 - Flexbox
 - CSS Grid
 - Responsive Web Design
+- CSS Media Queries
 
 ## 🔗 API Used
 
@@ -157,6 +228,16 @@ library-management-system/
 7. Character information is displayed dynamically.
 8. If the request fails, an appropriate error message is displayed.
 
+### Responsive Layout
+
+1. The application follows a mobile-first design.
+2. The default CSS styles are optimized for small screens.
+3. Larger screen layouts are activated using CSS media queries.
+4. Book, category, and character grids automatically adjust their columns.
+5. Forms and buttons adapt to available screen width.
+6. Touch devices avoid unnecessary mouse hover behavior.
+7. The layout remains usable across mobile, tablet, and desktop screens.
+
 ### Vite Environment
 
 1. Vite runs the project using the development server.
@@ -203,6 +284,12 @@ Through this project, the following concepts were implemented:
 - Keyboard interactions
 - Accessibility
 - Responsive web design
+- Mobile-first design
+- CSS media queries
+- Responsive breakpoints
+- Touch and hover adaptation
+- CSS Grid
+- Flexbox
 - Asynchronous JavaScript
 - `async` and `await`
 - Fetch API
@@ -221,7 +308,9 @@ Through this project, the following concepts were implemented:
 
 **Completed**
 
-The Library Management System successfully combines interactive library features, accessibility improvements, asynchronous API operations, responsive design, and Vite-based development configuration.
+The Library Management System successfully combines interactive library features, accessibility improvements, asynchronous API operations, responsive mobile-first layouts, touch-friendly interactions, and Vite-based development configuration.
+
+The project has been tested on a **375 × 642 mobile viewport** and verified for responsive layout and touch interaction behavior.
 
 ## 👨‍💻 Project
 
@@ -232,3 +321,4 @@ Built as part of:
 - **Day 6 Task 1 – Asynchronous Fetch Operations**
 - **Day 6 Task 2 – Interactive and Accessible Web Application**
 - **Day 7 Task 1 – Vite Configuration Environments**
+- **Day 7 Task 2 – Mobile Breakpoint Layouts**
