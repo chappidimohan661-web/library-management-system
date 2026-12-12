@@ -1,6 +1,15 @@
 "use strict";
 
 /* =====================================================
+   VITE ENVIRONMENT VARIABLES
+   ===================================================== */
+
+const APP_NAME = import.meta.env.VITE_APP_NAME;
+const API_URL = import.meta.env.VITE_API_URL;
+const APP_VERSION = import.meta.env.VITE_APP_VERSION;
+
+
+/* =====================================================
    LIBRARY DATA
    ===================================================== */
 
@@ -114,7 +123,6 @@ function displayBooks(bookList) {
 
     statusMessage.hidden = true;
 
-
     bookList.forEach(function (book) {
 
         const card =
@@ -207,7 +215,6 @@ function filterBooks() {
     const selectedCategory =
         categoryFilter.value;
 
-
     const filteredBooks =
         books.filter(function (book) {
 
@@ -222,7 +229,6 @@ function filterBooks() {
 
             return matchesSearch && matchesCategory;
         });
-
 
     displayBooks(filteredBooks);
 }
@@ -239,11 +245,9 @@ function openBookModal(bookId) {
             return item.id === bookId;
         });
 
-
     if (!book) {
         return;
     }
-
 
     modalIcon.textContent =
         book.icon;
@@ -259,7 +263,6 @@ function openBookModal(bookId) {
 
     modalStatus.textContent =
         `Status: ${book.status}`;
-
 
     bookModal.hidden = false;
 }
@@ -415,11 +418,11 @@ async function loadCharacters() {
 
     try {
 
-        /* ---------- Fetch API ---------- */
+        /* ---------- Fetch API using Vite environment variable ---------- */
 
         const response =
             await fetch(
-                "https://rickandmortyapi.com/api/character"
+                `${API_URL}/character`
             );
 
 
@@ -495,7 +498,7 @@ async function loadCharacters() {
     } catch (error) {
 
         console.error(
-            "API Error:",
+            `${APP_NAME} API Error:`,
             error
         );
 
@@ -527,6 +530,10 @@ function initializeLibrary() {
     displayBooks(books);
 
     updateBookCount();
+
+    console.log(
+        `${APP_NAME} v${APP_VERSION} initialized successfully.`
+    );
 }
 
 
